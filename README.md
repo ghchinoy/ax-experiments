@@ -1,6 +1,6 @@
 # AX Experiments: Multi-Agent Swarms, Declarative Runners, Telemetry & Local Substrate
 
-> **OKF v0.2 Knowledge Bundle**: [`okf/index.md`](./okf/index.md) · **Agent Contract**: [`AGENTS.md`](./AGENTS.md)
+> **OKF v0.3 Knowledge Bundle**: [`okf/index.md`](./okf/index.md) · **Agent Contract**: [`AGENTS.md`](./AGENTS.md)
 
 Companion R&D repository for prototyping, stress-testing, and visualizing **[AX (Agent Executor)](https://github.com/google/ax)** and **[Agent Substrate](https://github.com/agent-substrate/substrate)**—from 3-second local microVMs on Apple Silicon macOS (`ate-local`) to declarative **Genkit Go** agents (`genkit-runner`), multi-agent swarm topologies, and interactive execution trace replay.
 
@@ -10,7 +10,7 @@ Companion R&D repository for prototyping, stress-testing, and visualizing **[AX 
 
 While [`google/ax`](https://github.com/google/ax) and [`go.ate.dev/substrate`](https://github.com/agent-substrate/substrate) provide the core runtime and actor control plane, this repository serves as the **experimental proving ground** where new developer workflows, multi-agent coordination patterns, and telemetry RFCs are validated before graduating upstream.
 
-Each experiment track is organized either in its own self-contained top-level directory or in an external companion project (`~/projects/*`), and indexed with **Open Knowledge Format (OKF) v0.2** provenance metadata in [`okf/index.md`](./okf/index.md):
+Each experiment track is organized either in its own self-contained top-level directory or in an external companion project (`~/projects/*`), and indexed with **Open Knowledge Format (OKF) v0.3** provenance metadata in [`okf/index.md`](./okf/index.md):
 
 | Track | Location | Focus & Hypothesis | Upstream / Fork Alignment & Docs |
 |---|---|---|---|
@@ -198,10 +198,10 @@ AX_LOCAL_POSTGRES_NAME=ax-exp-postgres \
 Before committing changes to markdown concepts, scripts, the trace recorder, or the visualizer, run `make check` (or the individual checks below using [`ghchinoy/binder`](https://github.com/ghchinoy/binder) and [`ghchinoy/okf-proto`](https://github.com/ghchinoy/okf-proto)):
 
 ```bash
-# Run all static checks (OKF v0.2 validation, shell lint, Go recorder build/vet)
+# Run all static checks (OKF v0.3 validation, shell lint, Go recorder build/vet)
 make check
 
-# 1. Validate OKF v0.2 bundle conformance, concept graph & Protobuf export
+# 1. Validate OKF v0.3 bundle conformance, concept graph & Protobuf export
 binder validate okf --strict
 binder review okf --strict --require-tier human-reviewed
 okf-proto export okf --format json >/dev/null
@@ -227,9 +227,10 @@ ax-experiments/
 ├── README.md               # Repository overview, quickstart & verification gates
 ├── AGENTS.md               # Agent contract, OKF ruleset & Beads (bd) tracking rules
 ├── Makefile                # Convenience targets for images, swarm recipes, recorder & web UI
-├── okf/                    # OKF v0.2 Knowledge Bundle (provenance, trust & upstream/fork lineage)
-│   ├── index.md            # Root OKF v0.2 bundle index (declares okf_version: "0.2")
-│   ├── ate-local.md        # Track 1 concept card & lineage
+├── okf/                    # OKF v0.3 Knowledge Bundle (provenance, trust & upstream/fork lineage)
+│   ├── index.md            # Root OKF v0.3 bundle index (declares okf_version: "0.3")
+│   ├── concepts.md         # Track 0 architecture mental-model concept card
+│   ├── ate-local.md        # Track 1 concept card (deprecated, superseded_by /substrate-local.md)
 │   ├── crostini.md         # Track 1b Chromebook / Crostini Kind + Substrate concept card
 │   ├── swarm.md            # Track 2a concept card & lineage
 │   ├── genkit.md           # Track 2b concept card & lineage
@@ -238,7 +239,8 @@ ax-experiments/
 │   ├── viz.md              # Track 3 concept card & lineage
 │   ├── ax-central.md       # Track 4 external project concept card (~/projects/ax-central)
 │   ├── ax-images.md        # Track 5 external project concept card (~/projects/ax-images)
-│   └── hero-demo.md        # Track 6 5/5 live AX v0.1 hero demo concept card
+│   ├── hero-demo.md        # Track 6 5/5 live AX v0.1 hero demo concept card
+│   └── substrate-local.md  # Track 7 external standalone Substrate daemon concept card (~/projects/substrate-local)
 ├── ate-local/              # Track 1: Local Apple Container Substrate (google/ax#526)
 │   ├── README.md           # Track overview & quick verification
 │   ├── PROPOSAL.md         # Architecture proposal & Apple Silicon benchmarks
@@ -296,6 +298,6 @@ bd ready               # Show unblocked experiments ready to run
 ```
 
 When contributing a new experiment or swarm recipe:
-1. Place the experiment in its track folder (or a new self-contained top-level folder) with a clean `README.md`, add or update its OKF v0.2 concept card in [`okf/`](./okf/index.md), and register the experiment in `bd` (see [`AGENTS.md`](./AGENTS.md)).
+1. Place the experiment in its track folder (or a new self-contained top-level folder) with a clean `README.md`, add or update its OKF v0.3 concept card in [`okf/`](./okf/index.md), and register the experiment in `bd` (see [`AGENTS.md`](./AGENTS.md)).
 2. Run the experiment against an isolated local stack and record measured timings with `bd update <id> --notes="..."`.
 3. Open a pull request or upstream the validated change directly to [`google/ax`](https://github.com/google/ax) or [`agent-substrate/substrate`](https://github.com/agent-substrate/substrate).

@@ -23,7 +23,7 @@ sources:
   - id: ax-issue-712
     resource: https://github.com/google/ax/issues/712
     title: "google/ax#712: ax local start should not require Docker"
-experiment:
+x-ax-experiment:
   track: substrate-local
   location: external
   local_path: ~/projects/substrate-local
@@ -64,8 +64,8 @@ make up && make status      # Start Postgres + substrate-local + upstream ax-ser
 
 ## Related Experiment Tracks
 
-- Graduated from [Track 1: Local Apple Container Substrate (ate-local)](/ate-local.md), decoupling local microVM execution from `ghchinoy/ax` fork maintenance.
-- Serves as the zero-Kubernetes local compute backend for [Track 4: AX Central — Desktop Control Plane, Task Designer & Podman Shim](/ax-central.md), [Track 2a: Multi-Agent Swarm Recipes (01–08)](/swarm.md), [Track 2b: Declarative Genkit Go Runner (genkit-runner)](/genkit.md), and [Track 6: End-to-End 5/5 Live AX v0.1 Hero Demo Harness (hero-demo)](/hero-demo.md).
+- Graduated from [Track 1: Local Apple Container Substrate (ate-local)](ate-local.md), decoupling local microVM execution from `ghchinoy/ax` fork maintenance.
+- Serves as the zero-Kubernetes local compute backend for [Track 4: AX Central — Desktop Control Plane, Task Designer & Podman Shim](ax-central.md), [Track 2a: Multi-Agent Swarm Recipes (01–08)](swarm.md), [Track 2b: Declarative Genkit Go Runner (genkit-runner)](genkit.md), and [Track 6: End-to-End 5/5 Live AX v0.1 Hero Demo Harness (hero-demo)](hero-demo.md).
 
 [^ghchinoy-substrate-local]: ghchinoy/substrate-local: Standalone Agent Substrate v1.0.0 Control + Router daemon
 [^upstream-substrate]: agent-substrate/substrate: Agent Substrate v1.0.0 Control API

@@ -1,6 +1,6 @@
 # Running AX & Agent Substrate Locally on Chromebook (Crostini / Bagels VM)
 
-> **OKF v0.2 Track Metadata & Lineage**: [`okf/crostini.md`](../okf/crostini.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
+> **OKF v0.3 Track Metadata & Lineage**: [`okf/crostini.md`](../okf/crostini.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
 
 This track documents, scripts, and empirically validates running the full **[AX](https://github.com/google/ax)** control plane and **[Agent Substrate](https://github.com/agent-substrate/substrate)** (`v1.0.0-rc.1`) locally on a **Chromebook Linux development environment (Crostini / Bagels KVM VM)** running Debian 13 (`trixie`).
 

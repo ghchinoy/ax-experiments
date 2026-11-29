@@ -14,13 +14,13 @@ human-facing `README.md` (free of YAML frontmatter so GitHub renders it cleanly)
 scripts/manifests, and deep-dive design docs, tutorials, or RFCs. Standalone experimental
 projects that live outside this repository (such as `~/projects/ax-central`) are tracked via
 first-class concept cards in [`okf/`](./okf/index.md) (`type: External Experiment`,
-`experiment.location: external`) and `bd` epics. Do **not** create a generic `./docs/` directory.
+`x-ax-experiment.location: external`) and `bd` epics. Do **not** create a generic `./docs/` directory.
 
 ```
 README.md               Repository overview, track index, quickstart & verification gates
-AGENTS.md               Agent contract, OKF v0.2 ruleset & Beads (bd) tracking rules
-okf/                    OKF v0.2 Knowledge Bundle (provenance, trust & upstream/fork/external lineage)
-  index.md              OKF v0.2 bundle root index (the ONLY index.md carrying frontmatter)
+AGENTS.md               Agent contract, OKF v0.3 ruleset & Beads (bd) tracking rules
+okf/                    OKF v0.3 Knowledge Bundle (provenance, trust & upstream/fork/external lineage)
+  index.md              OKF v0.3 bundle root index (the ONLY index.md carrying frontmatter)
   concepts.md           Track 0 concept card (`type: Architecture Guide`, in-tree)
   ate-local.md          Track 1 concept card (`type: Experiment Track`, in-tree)
   crostini.md           Track 1b concept card (`type: Experiment Track`, in-tree)
@@ -111,23 +111,23 @@ reports/                Tracked per-RC validation scorecards (.md + .json)
 | `agent-substrate` | [`ate-local/`](./ate-local/README.md), [`crostini/`](./crostini/README.md), [`hero-demo/`](./hero-demo/README.md), [`okf/ate-local.md`](./okf/ate-local.md), [`okf/crostini.md`](./okf/crostini.md), [`okf/hero-demo.md`](./okf/hero-demo.md), [`okf/substrate-local.md`](./okf/substrate-local.md) | `ateapipb.ControlServer`, `~/projects/substrate-local`, Apple `container` microVMs, Crostini Kind + gVisor stack, `local-stack.sh`, 5/5 Hero Demo (`#590`, `#602`), `#526`, `#553`, `#712` |
 | `agent-swarm` | [`swarm/`](./swarm/README.md), [`genkit/`](./genkit/README.md), [`dgem/`](./dgem/README.md), [`agy/`](./agy/README.md), [`okf/swarm.md`](./okf/swarm.md), [`okf/genkit.md`](./okf/genkit.md), [`okf/dgem.md`](./okf/dgem.md), [`okf/agy.md`](./okf/agy.md), [`okf/ax-images.md`](./okf/ax-images.md) | Multi-agent recipes (`01`–`08`), `ax-agent-local` & `ghchinoy/ax-images` (`~/projects/ax-images`), `genkit-runner` (`#538`), `dgem` + Genkit System-1 routing (`dgem/01..03`), Antigravity + `dgem` safety gates (`agy/01..02`) |
 | `agent-viz` | [`viz/`](./viz/README.md), [`okf/viz.md`](./okf/viz.md), [`okf/ax-central.md`](./okf/ax-central.md) | `SCHEMA.md`, `ax-trace` recorder, Lit 3 / Force-Graph / Cytoscape UI, telemetry RFC, `~/projects/ax-central` |
-| `agent-sync` | [`concepts/`](./concepts/README.md), [`okf/concepts.md`](./okf/concepts.md), [`okf/index.md`](./okf/index.md), [`README.md`](./README.md), [`AGENTS.md`](./AGENTS.md), `.beads/` | Upstream `google/ax` & `substrate` rebase checks, architecture mental-model docs, OKF v0.2 bundle conformance, `bd` hygiene |
+| `agent-sync` | [`concepts/`](./concepts/README.md), [`okf/concepts.md`](./okf/concepts.md), [`okf/index.md`](./okf/index.md), [`README.md`](./README.md), [`AGENTS.md`](./AGENTS.md), `.beads/` | Upstream `google/ax` & `substrate` rebase checks, architecture mental-model docs, OKF v0.3 bundle conformance, `bd` hygiene |
 
-## OKF v0.2 Knowledge Bundle (`okf/`) & Optional Lineage Ruleset
+## OKF v0.3 Knowledge Bundle (`okf/`) & Optional Lineage Ruleset
 
-The [`okf/`](./okf/index.md) directory is a conformant **Open Knowledge Format (OKF) v0.2** bundle (`okf_version: "0.2"`), validated with [`ghchinoy/binder`](https://github.com/ghchinoy/binder) and [`ghchinoy/okf-proto`](https://github.com/ghchinoy/okf-proto):
+The [`okf/`](./okf/index.md) directory is a conformant **Open Knowledge Format (OKF) v0.3** bundle (`okf_version: "0.3"`), authored following upstream [`okf-generate`](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/skills/okf-generate/SKILL.md) conventions and validated with [`ghchinoy/binder`](https://github.com/ghchinoy/binder) (`>= 0.10.0`), [`ghchinoy/okf-proto`](https://github.com/ghchinoy/okf-proto) (`>= 0.2.0`), and (when present) upstream `okf-generate/scripts/validate.py --strict`:
 
 1. **Keep human `README.md` files frontmatter-free**: Human-facing markdown files outside `okf/` (`README.md`, `<track>/README.md`, `PROPOSAL.md`, `TUTORIAL.md`, `GUIDE.md`, `FRICTION-REPORT.md`) start directly with `# Title` (no YAML frontmatter) and include a one-line pointer to their corresponding concept card in `okf/<track>.md`.
-2. **Bundle root [`okf/index.md`](./okf/index.md)**: Declares `okf_version: "0.2"` in YAML frontmatter (the **only** `index.md` allowed to carry frontmatter per OKF §8/§12) and indexes every concept document in `okf/` using bundle-relative `/<track>.md` links.
-3. **Concept cards (`okf/*.md`)**: Every non-reserved `.md` file inside `okf/` must begin with YAML frontmatter containing a non-empty `type` (`Experiment Track` for in-tree tracks, `External Experiment` for out-of-tree projects like `~/projects/ax-central`), `title`, `description`, `status` (`draft` | `stable` | `deprecated`), `generated: { by: ..., at: ... }`, and `verified:` once confirmed. Never store a computed trust tier or credibility score (§5.3).
-4. **Optional `0..N` Upstream, Fork & External Location Lineage (`sources` + `experiment`)**:
-   An experiment **may or may not** live in this monorepo (`location: in-tree | external`), and **may or may not** be associated with a fork, one or more branches in a fork, or upstream `google/ax` / `substrate` Issues and PRs. Record whatever lineage actually applies in `okf/<track>.md` (all subfields in `experiment:` are optional):
+2. **Bundle root [`okf/index.md`](./okf/index.md) & links**: Declares `okf_version: "0.3"`, `title`, `description`, and `license: Apache-2.0` in YAML frontmatter (the **only** `index.md` allowed to carry frontmatter per OKF §8.1). Use **file-relative links** (`<track>.md`) in Markdown bodies and `okf/index.md` so links resolve cleanly on GitHub and in OKF consumers, while keeping **leading `/`** on frontmatter path fields (`superseded_by: /substrate-local.md`) per §6.2. `okf/log.md` is intentionally omitted in favor of `reports/` and `bd`.
+3. **Concept cards (`okf/*.md`)**: Every non-reserved `.md` file inside `okf/` must begin with YAML frontmatter containing a non-empty `type` (`Experiment Track` for in-tree tracks, `External Experiment` for out-of-tree projects like `~/projects/ax-central`), `title`, `description`, `status` (`draft` | `stable` | `deprecated`, plus `superseded_by: /<replacement>.md` when deprecated per §5.4), `generated: { by: ..., at: ... }`, and `verified:` once confirmed. Follow `okf-generate` Rules 3–4: set `generated.by` to `<tool>/<model>` for agent-authored edits and never add a `human:<id>` verification without explicit human confirmation. Never store a computed trust tier or credibility score (§5.3), and **never bump `generated.at` during mechanical edits without also re-verifying (`verified[].at >= generated.at`)**, because OKF v0.3 evaluates only current verifications.
+4. **Optional `0..N` Upstream, Fork & External Location Lineage (`sources` + `x-ax-experiment`)**:
+   An experiment **may or may not** live in this monorepo (`location: in-tree | external`), and **may or may not** be associated with a fork, one or more branches in a fork, or upstream `google/ax` / `substrate` Issues and PRs. Record whatever lineage actually applies in `okf/<track>.md` under the §4.1 `x-`-prefixed extension key `x-ax-experiment:` (all subfields are optional):
    ```yaml
    sources:
      - id: ax-issue-538
        resource: https://github.com/google/ax/issues/538
        title: "google/ax#538: Genkit Go runner"
-   experiment:
+   x-ax-experiment:
      track: genkit
      location: in-tree             # in-tree | external
      folder: genkit/               # For in-tree tracks (use local_path: ~/projects/<name> for external)
@@ -195,7 +195,7 @@ This project uses **bd (beads)** for issue tracking (`bd ready`, `bd list --all`
 ## Verification Gates (`make check`)
 
 Run `make check` before committing, which executes:
-- **OKF v0.2 bundle conformance** ([`ghchinoy/binder`](https://github.com/ghchinoy/binder) & [`ghchinoy/okf-proto`](https://github.com/ghchinoy/okf-proto)):
+- **OKF v0.3 bundle conformance** ([`ghchinoy/binder`](https://github.com/ghchinoy/binder) & [`ghchinoy/okf-proto`](https://github.com/ghchinoy/okf-proto)):
   `binder validate okf --strict`, `binder review okf --strict --require-tier human-reviewed`, and `okf-proto export okf --format json`
 - **Swarm & Genkit scripts**: `bash -n swarm/*.sh genkit/*.sh` and run non-LLM recipes (`01`, `07`, `08`) against an isolated stack.
 - **Trace recorder**: `cd viz/recorder && go build ./... && go vet ./...`

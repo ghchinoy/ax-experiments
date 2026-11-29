@@ -20,7 +20,7 @@ sources:
   - id: ax-issue-523
     resource: https://github.com/google/ax/issues/523
     title: "google/ax#523: Declarative Task.spec.config (google.protobuf.Struct)"
-experiment:
+x-ax-experiment:
   track: swarm
   location: in-tree
   folder: swarm/
@@ -62,9 +62,9 @@ Stress-test AX beyond single-task execution across parallel microVM fan-out, Wor
 
 ## Related Experiment Tracks
 
-- Executes on top of [Track 1: Local Apple Container Substrate (ate-local)](/ate-local.md).
-- Complements declarative single-binary agent execution in [Track 2b: Declarative Genkit Go Runner (genkit-runner)](/genkit.md).
-- Emits `.jsonl` execution traces recorded and replayed by [Track 3: Swarm Telemetry, Correlation IDs & Visual Replay](/viz.md).
+- Executes on top of [Track 1: Local Apple Container Substrate (ate-local)](ate-local.md).
+- Complements declarative single-binary agent execution in [Track 2b: Declarative Genkit Go Runner (genkit-runner)](genkit.md).
+- Emits `.jsonl` execution traces recorded and replayed by [Track 3: Swarm Telemetry, Correlation IDs & Visual Replay](viz.md).
 
 [^ax-issue-479]: google/ax#479: Loopback metadata boundary (127.0.0.1:8099)
 [^ax-issue-496]: google/ax#496: Single workspace binding per Task

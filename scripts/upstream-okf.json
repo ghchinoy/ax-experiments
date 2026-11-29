@@ -1,0 +1,11 @@
+{
+  "okf_version": "0.3",
+  "spec_url": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md",
+  "validators": {
+    "okf_generate_validate_py": "0.1.0",
+    "binder": "0.10.0",
+    "okf_proto": "0.2.0"
+  },
+  "extension_namespace": "x-ax-experiment",
+  "last_verified": "2026-11-29"
+}

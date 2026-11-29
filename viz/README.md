@@ -1,6 +1,6 @@
 # AX Swarm Visualizer
 
-> **OKF v0.2 Track Metadata & Lineage**: [`okf/viz.md`](../okf/viz.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
+> **OKF v0.3 Track Metadata & Lineage**: [`okf/viz.md`](../okf/viz.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
 
 Interactive replay tool for multi-agent swarm execution traces on macOS with Apple container. See [`SCHEMA.md`](/viz/SCHEMA.md) for the JSONL trace event specification and [`FRICTION-REPORT.md`](/viz/FRICTION-REPORT.md) for the swarm telemetry and correlation RFC.
 

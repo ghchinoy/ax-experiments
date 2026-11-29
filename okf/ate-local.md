@@ -2,7 +2,8 @@
 type: Experiment Track
 title: "Track 1: Local Apple Container Substrate (ate-local)"
 description: "Native macOS Local Substrate (ateapipb.ControlServer) backed by Apple container microVMs and PostgreSQL (google/ax#526)."
-status: stable
+status: deprecated
+superseded_by: /substrate-local.md
 tags: [atelocal, apple-container, substrate, macos, microvm, postgres]
 generated:
   by: human:ghchinoy
@@ -32,7 +33,7 @@ sources:
   - id: ax-release-v040rc1
     resource: https://github.com/google/ax/releases/tag/v0.4.0-rc.1
     title: "google/ax v0.4.0-rc.1 (benchmarked ax local build)"
-experiment:
+x-ax-experiment:
   track: ate-local
   location: in-tree
   folder: ate-local/
@@ -90,10 +91,10 @@ Implement the **Agent Substrate Control gRPC API** (`go.ate.dev/substrate/pkg/pr
 
 ## Related Experiment Tracks
 
-- Graduated into standalone [Track 7: Substrate Local (~/projects/substrate-local)](/substrate-local.md) so unmodified upstream `google/ax` binaries run against Apple `container` and rootless Podman without carrying a `google/ax` fork.
-- Provides the local microVM substrate for [Track 2a: Multi-Agent Swarm Recipes (01–08)](/swarm.md) and [Track 2b: Declarative Genkit Go Runner (genkit-runner)](/genkit.md).
-- Complements [Track 1b: Local Chromebook / Crostini Kind + Agent Substrate Stack (crostini)](/crostini.md), which runs the full upstream Kind + gVisor Substrate stack on ChromeOS / Linux.
-- Emits control-plane lifecycle logs consumed by [Track 3: Swarm Telemetry, Correlation IDs & Visual Replay](/viz.md).
+- Graduated into standalone [Track 7: Substrate Local (~/projects/substrate-local)](substrate-local.md) so unmodified upstream `google/ax` binaries run against Apple `container` and rootless Podman without carrying a `google/ax` fork.
+- Provides the local microVM substrate for [Track 2a: Multi-Agent Swarm Recipes (01–08)](swarm.md) and [Track 2b: Declarative Genkit Go Runner (genkit-runner)](genkit.md).
+- Complements [Track 1b: Local Chromebook / Crostini Kind + Agent Substrate Stack (crostini)](crostini.md), which runs the full upstream Kind + gVisor Substrate stack on ChromeOS / Linux.
+- Emits control-plane lifecycle logs consumed by [Track 3: Swarm Telemetry, Correlation IDs & Visual Replay](viz.md).
 
 [^ax-issue-526]: google/ax#526: ax local start/status/stop
 [^ax-issue-689]: google/ax#689: ax local start takes 3-5 minutes on a fresh cluster

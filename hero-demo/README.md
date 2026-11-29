@@ -1,6 +1,6 @@
 # End-to-End 5/5 Live AX v0.1 Hero Demo Harness (`hero-demo/`)
 
-> **OKF v0.2 Concept Card**: [`okf/hero-demo.md`](../okf/hero-demo.md) · **Upstream Harness**: [`google/ax#590`](https://github.com/google/ax/pull/590) (`hack/hero-demo/`) · **Local Substrate**: [`google/ax#602`](https://github.com/google/ax/issues/602)
+> **OKF v0.3 Concept Card**: [`okf/hero-demo.md`](../okf/hero-demo.md) · **Upstream Harness**: [`google/ax#590`](https://github.com/google/ax/pull/590) (`hack/hero-demo/`) · **Local Substrate**: [`google/ax#602`](https://github.com/google/ax/issues/602)
 
 Upstream [`google/ax/hack/hero-demo/run.sh`](https://github.com/google/ax/pull/590) defines the five-step **AX v0.1 Hero Demo** scoreboard, where four steps remain `🟡 STUB`s on upstream `main` while local mode (`#526`/`#602`), warm workspace snapshots (`#584`), multi-turn starter sessions, and automatic `ax-task-runner` injection land.
 

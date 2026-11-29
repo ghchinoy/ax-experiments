@@ -1,6 +1,6 @@
 # `ate-local`: Local Agent Substrate on Apple Container & Podman
 
-> **OKF v0.2 Track Metadata & Lineage**: [`okf/ate-local.md`](../okf/ate-local.md) · **Graduated Standalone Repo**: [`ghchinoy/substrate-local`](https://github.com/ghchinoy/substrate-local) ([`okf/substrate-local.md`](../okf/substrate-local.md)) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
+> **OKF v0.3 Track Metadata & Lineage**: [`okf/ate-local.md`](../okf/ate-local.md) · **Graduated Standalone Repo**: [`ghchinoy/substrate-local`](https://github.com/ghchinoy/substrate-local) ([`okf/substrate-local.md`](../okf/substrate-local.md)) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
 
 > **Graduated to [`ghchinoy/substrate-local`](https://github.com/ghchinoy/substrate-local):** The `ate-local` daemon now lives in its own standalone repository (`~/projects/substrate-local`, depending only on `go.ate.dev/substrate v1.0.0`), so **unmodified upstream `google/ax`** binaries run on Apple `container` and rootless Podman in ~2 seconds with zero fork-rebase churn. `make stack-up` in this repo prefers `~/projects/substrate-local/scripts/ax-stack.sh` automatically.
 

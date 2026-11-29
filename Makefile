@@ -1,10 +1,12 @@
 SHELL := /bin/bash
 
-# OKF v0.2 tooling:
+# OKF v0.3 tooling:
 #   binder:    https://github.com/ghchinoy/binder    (go install github.com/ghchinoy/binder@latest)
 #   okf-proto: https://github.com/ghchinoy/okf-proto (go install github.com/ghchinoy/okf-proto/cmd/okf-proto@latest)
+#   validate.py (optional): ../open-knowledge-format/skills/okf-generate/scripts/validate.py
 BINDER ?= $(shell command -v binder 2>/dev/null || echo $(HOME)/go/bin/binder)
 OKF_PROTO ?= $(shell command -v okf-proto 2>/dev/null || echo $(HOME)/go/bin/okf-proto)
+OKF_VALIDATE_PY ?= $(wildcard ../open-knowledge-format/skills/okf-generate/scripts/validate.py)
 AX_REPO ?= $(HOME)/projects/ax
 AX_IMAGES_REPO ?= $(HOME)/projects/ax-images
 AX_CENTRAL_REPO ?= $(HOME)/projects/ax-central
@@ -18,12 +20,12 @@ help:
 	@echo "  make stack-up         Start local AX + ate-local stack (in $(AX_REPO))"
 	@echo "  make stack-status     Show status of local AX + ate-local stack"
 	@echo "  make stack-down       Stop local AX + ate-local stack"
-	@echo "  make check            Run all static verification gates (OKF v0.2, shell lint, Go recorder)"
+	@echo "  make check            Run all static verification gates (OKF v0.3, shell lint, Go recorder)"
 	@echo "  make rc-static        Tier 0 RC gate: static & unit checks across all 4 repos (~30s)"
 	@echo "  make rc-quick         Tier 1 RC gate: static + live zero-LLM smoke + scorecard (~60s)"
 	@echo "  make rc-full          Tier 2 RC gate: full sweep including LLM, Hero Demo, dgem & agy (~3-6m)"
 	@echo "  make rc-bench         Tier 3 RC gate: quick + Kind timing benchmark (~15m)"
-	@echo "  make okf-validate     Validate OKF v0.2 bundle with binder and okf-proto"
+	@echo "  make okf-validate     Validate OKF v0.3 bundle with binder and okf-proto"
 	@echo "  make agent-image      Build ax-agent-local:latest in Apple container"
 	@echo "  make ax-images-local  Build ghcr.io/ghchinoy/ax-images/* in Apple container (via $(AX_IMAGES_REPO))"
 	@echo "  make genkit-apple     Run Genkit Go runner (#538) E2E in Apple container microVM"
@@ -85,6 +87,9 @@ rc-bench:
 	./scripts/rc-check.sh --tier bench $(if $(RC_VERSION),--rc $(RC_VERSION),)
 
 okf-validate:
+	@if [[ -n "$(OKF_VALIDATE_PY)" && -f "$(OKF_VALIDATE_PY)" ]]; then \
+		python3 "$(OKF_VALIDATE_PY)" okf --strict; \
+	fi
 	$(BINDER) validate okf --strict
 	$(BINDER) review okf --strict --require-tier human-reviewed
 	$(OKF_PROTO) export okf --format json >/dev/null

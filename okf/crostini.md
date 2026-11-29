@@ -20,7 +20,7 @@ sources:
   - id: ax-pr-553
     resource: https://github.com/google/ax/pull/553
     title: "google/ax#553: Bump substrate to v1.0.0-rc.1 and adapt to Substrate 1.0 changes"
-experiment:
+x-ax-experiment:
   track: crostini
   location: in-tree
   folder: crostini/
@@ -71,8 +71,8 @@ Validate whether a standard **Chromebook Linux development environment (Crostini
 
 ## Related Experiment Tracks
 
-- Complements [Track 1: Local Apple Container Substrate (ate-local)](/ate-local.md) by providing a full Kubernetes + gVisor local environment on ChromeOS / Linux.
-- Supports local testing for [Track 2b: Declarative Genkit Go Runner (genkit-runner)](/genkit.md).
+- Complements [Track 1: Local Apple Container Substrate (ate-local)](ate-local.md) by providing a full Kubernetes + gVisor local environment on ChromeOS / Linux.
+- Supports local testing for [Track 2b: Declarative Genkit Go Runner (genkit-runner)](genkit.md).
 
 [^upstream-ax]: google/ax: AX declarative orchestrator for sandboxed agent tasks
 [^upstream-substrate]: agent-substrate/substrate: Agent Substrate v1.0.0-rc.1

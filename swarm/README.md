@@ -1,6 +1,6 @@
 # AX Agent Swarm Kit on Apple Container
 
-> **OKF v0.2 Track Metadata & Lineage**: [`okf/swarm.md`](../okf/swarm.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
+> **OKF v0.3 Track Metadata & Lineage**: [`okf/swarm.md`](../okf/swarm.md) · **Bundle Index**: [`okf/index.md`](../okf/index.md)
 
 This directory contains standalone recipes demonstrating **multi-agent swarms, parallel execution, and sandbox metadata boundaries** running on **Apple `container`** via [`ate-local`](/ate-local/README.md), completely outside Kubernetes. For a deep-dive walkthrough with measured outputs and the 3 swarm patterns, see [`GUIDE.md`](/swarm/GUIDE.md).
 
